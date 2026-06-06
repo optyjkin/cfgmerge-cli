@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=../lib/merge.sh
+. "$script_dir/../lib/merge.sh"
+
+cfgmerge_entrypoint "$@"
