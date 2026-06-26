@@ -1,0 +1,7 @@
+{
+  "archive": {
+    "retain_days": 90,
+    "paths": ["/var/log/worker"]
+  },
+  "format": "jsonl"
+}

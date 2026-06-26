@@ -1,0 +1,7 @@
+{
+  "archive": {
+    "retain_days": 30,
+    "paths": ["/var/log/app"]
+  },
+  "format": "json"
+}
