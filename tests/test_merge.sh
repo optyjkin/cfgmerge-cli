@@ -50,6 +50,14 @@ assert_contains "$tmp_dir/append.json" '"/var/log/worker"'
 "$repo_root/bin/cfgmerge" --array-mode unique --out "$tmp_dir/unique.json" "$tmp_dir/base.json" "$tmp_dir/overlay.json"
 assert_contains "$tmp_dir/unique.json" '"/var/log/app"'
 
+cat >"$tmp_dir/dupes.json" <<'JSON'
+{"archive":{"paths":["/var/log/app","/var/log/app"]}}
+JSON
+"$repo_root/bin/cfgmerge" --array-mode unique "$tmp_dir/base.json" "$tmp_dir/dupes.json" >"$tmp_dir/unique2.json"
+if [ "$(grep -c '"/var/log/app"' "$tmp_dir/unique2.json")" -ne 1 ]; then
+  fail "unique mode should drop duplicate array entries"
+fi
+
 cat >"$tmp_dir/broken.json" <<'JSON'
 {"archive": [}
 JSON
